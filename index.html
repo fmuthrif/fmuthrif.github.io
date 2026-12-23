@@ -200,6 +200,13 @@ h2 .b{display:inline-block}
 }
 @media (max-width:400px){header .name{max-width:5em;line-height:1.15}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* current job: still running, not finished */
+.pipe>li:first-child>.dot .yes{visibility:hidden}
+.pipe>li:first-child>.dot::before,.pipe>li:first-child>.dot::after{content:"";grid-area:1/1;width:20px;height:20px;border-radius:50%;background:var(--orange)}
+.pipe>li:first-child>.dot::after{animation:live 2s ease-out infinite}
+[data-state=broken] .pipe>li:first-child>.dot::before,[data-state=broken] .pipe>li:first-child>.dot::after{display:none}
+@keyframes live{from{transform:scale(1);opacity:.8}to{transform:scale(2.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pipe>li:first-child>.dot::after{animation:none}}
 </style>
 </head>
 <body>
@@ -228,8 +235,8 @@ h2 .b{display:inline-block}
       </span>
     </h1>
     <div class="intro">
-      <p class="ok">I’m Fabian, a Software QA Engineer. I’ve spent more than five years testing products for Tokopedia, Telkomsel and IDEKU, by hand and with automation.</p>
-      <p class="raw" aria-hidden="true">I’m {{first_name}}, a undefined. I’ve spent more than NaN years testing products for null, null and [object Object], by hand and with automation.</p>
+      <p class="ok">I’m Fabian, a Software QA Engineer. 5+ years testing for Tokopedia, Telkomsel and IDEKU.</p>
+      <p class="raw" aria-hidden="true">I’m {{first_name}}, a undefined. NaN+ years testing for null, null and [object Object].</p>
     </div>
     <div class="act">
       <a class="btn b" style="--x:-34%;--y:34px;--r:-14deg;--d:.2s" href="mailto:fabianmuthrif@gmail.com">Email me</a>
@@ -266,7 +273,7 @@ h2 .b{display:inline-block}
         <span class="dot b" style="--x:-26px;--y:18px;--d:0.05s"><svg class="yes" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 15l5.5 5.5L22 9"/></svg><svg class="no" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 8l12 12M20 8L8 20"/></svg></span>
         <div class="job b" style="--r:-1.5deg;--d:0.05s">
           <div><h3 class="big">PHINCON</h3><p class="role">Software Quality Assurance</p><p class="when">Sep 2022 to May 2024 (1 yr 9 mo)</p></div>
-          <ul><li>Led the QA team for Loyalty and Engagement: guidance, mentoring and coaching.</li><li>Set QA strategy, plans and procedures for the whole development cycle.</li><li>Ran smoke and sanity tests after deployment, and managed defects through to resolution.</li><li>On the AWS team, prepared test data and tested APIs with Postman.</li></ul>
+          <ul><li>Led the QA team for Telkomsel's Loyalty and Engagement: guidance, mentoring and coaching.</li><li>Set QA strategy, plans and procedures for the whole development cycle.</li><li>Ran smoke and sanity tests after deployment, and managed defects through to resolution.</li><li>On the AWS team, prepared test data and tested APIs with Postman.</li></ul>
         </div>
       </li>
       <li>
